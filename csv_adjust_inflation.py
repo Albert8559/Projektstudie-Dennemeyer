@@ -3,9 +3,9 @@ import cpi
 from cpi.errors import CPIObjectDoesNotExist
 
 def adjust_payment_to_inflation():
-    INPUT_FILE = "non_marked_data_2.csv"
+    INPUT_FILE = "patent_litigation_enriched.csv"
     #"non_marked_data_2.csv"
-    OUTPUT_FILE =  "non_marked_data_2_adj.csv"
+    OUTPUT_FILE =  "marked_data_adj.csv"
     #"non_marked_data_2_infl_adj.csv"
 
     # 1. Load the dataset

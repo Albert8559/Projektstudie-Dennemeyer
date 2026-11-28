@@ -13,7 +13,7 @@ from playwright.async_api import async_playwright
 # =========================
 # CONFIG
 # =========================
-OUTPUT_FILE = "patent_litigation_enriched.csv"
+OUTPUT_FILE = "patent_litigation_enriched_NM.csv"
 RAW_TEXT_DIR = "raw_opinions"
 DEBUG_FOLDER = "debug_failures"
 
@@ -22,9 +22,13 @@ MAX_CONCURRENT_ENRICH = 1
 RETRIES = 3
 
 # Configure search queries cleanly (e.g., separate marking vs general patent baseline)
-SEARCH_QUERY = '"Patent Marking" OR "35 U.S.C. 287" OR "virtual marking"'
+#SEARCH_QUERY = '"Patent Marking" OR "35 U.S.C. 287" OR "virtual marking"'
+SEARCH_QUERY = (
+    '"patent infringement" AND ("35 U.S.C. 271" OR "35 U.S.C. 284" OR "claim construction" OR "reasonable royalty" OR "lost profits") '
+    'NOT ("patent marking" OR "virtual marking" OR "false marking" OR "35 U.S.C. 287" OR "section 287" OR "287(a)" OR "35 U.S.C. 292")'
+) 
 CASE_NAME_FILTER = ""  # Optional, e.g. "Siemens" or "" for all firms
-NUM_PAGES = 5
+NUM_PAGES = 20
 BASE_URL = "https://www.courtlistener.com"
 
 for folder in (DEBUG_FOLDER, RAW_TEXT_DIR):
