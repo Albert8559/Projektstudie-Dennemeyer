@@ -13,12 +13,12 @@ from playwright.async_api import async_playwright
 # =========================
 # CONFIG
 # =========================
-OUTPUT_FILE = "patent_litigation_enriched_NM_5.csv"
+OUTPUT_FILE = "patent_litigation_enriched_3.csv"
 RAW_TEXT_DIR = "raw_opinions"
 DEBUG_FOLDER = "debug_failures"
 
 MAX_CONCURRENT_SCRAPE = 2
-MAX_CONCURRENT_ENRICH = 2
+MAX_CONCURRENT_ENRICH = 1
 RETRIES = 3
 
 # Configure search queries cleanly (e.g., separate marking vs general patent baseline)
@@ -352,7 +352,7 @@ def generate_urls(query: str, pages: int, case_name: str = "") -> list[str]:
     case_param = f"&case_name={quote_plus(case_name)}" if case_name else ""
     template = (
         f"{BASE_URL}/?q={encoded_q}&type=o&order_by=dateFiled+desc"
-        f"{case_param}&stat_Published=on&page={{page_num}}"
+        f"&stat_Published=on&stat_Unpublished=on&stat_Unknown=on&page={{page_num}}"
     )
     return [template.format(page_num=i) for i in range(1, pages + 1)]
 
