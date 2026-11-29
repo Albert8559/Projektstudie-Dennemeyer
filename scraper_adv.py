@@ -17,18 +17,18 @@ OUTPUT_FILE = "patent_litigation_enriched_3.csv"
 RAW_TEXT_DIR = "raw_opinions"
 DEBUG_FOLDER = "debug_failures"
 
-MAX_CONCURRENT_SCRAPE = 2
+MAX_CONCURRENT_SCRAPE = 1
 MAX_CONCURRENT_ENRICH = 1
 RETRIES = 3
 
 # Configure search queries cleanly (e.g., separate marking vs general patent baseline)
-#SEARCH_QUERY = '"Patent Marking" OR "35 U.S.C. 287" OR "virtual marking"'
-SEARCH_QUERY = (
-    '"patent infringement" AND ("35 U.S.C. 271" OR "35 U.S.C. 284" OR "claim construction" OR "reasonable royalty" OR "lost profits") '
-    'NOT ("patent marking" OR "virtual marking" OR "false marking" OR "35 U.S.C. 287" OR "section 287" OR "287(a)" OR "35 U.S.C. 292")'
-) 
+SEARCH_QUERY = '"Patent Marking" OR "35 U.S.C. 287" OR "virtual marking"'
+# SEARCH_QUERY = (
+#     '"patent infringement" AND ("35 U.S.C. 271" OR "35 U.S.C. 284" OR "claim construction" OR "reasonable royalty" OR "lost profits") '
+#     'NOT ("patent marking" OR "virtual marking" OR "false marking" OR "35 U.S.C. 287" OR "section 287" OR "287(a)" OR "35 U.S.C. 292")'
+# ) 
 CASE_NAME_FILTER = ""  # Optional, e.g. "Siemens" or "" for all firms
-NUM_PAGES = 30
+NUM_PAGES = 5
 BASE_URL = "https://www.courtlistener.com"
 
 for folder in (DEBUG_FOLDER, RAW_TEXT_DIR):
@@ -352,7 +352,8 @@ def generate_urls(query: str, pages: int, case_name: str = "") -> list[str]:
     case_param = f"&case_name={quote_plus(case_name)}" if case_name else ""
     template = (
         f"{BASE_URL}/?q={encoded_q}&type=o&order_by=dateFiled+desc"
-        f"&stat_Published=on&stat_Unpublished=on&stat_Unknown=on&page={{page_num}}"
+        f"&type=o&order_by=dateFiled+desc&stat_Unpublished=on&stat_Unknown=on&page={{page_num}}"
+        #&stat_Published=on&stat_Unpublished=on&stat_Unknown=on&page={{page_num}}
     )
     return [template.format(page_num=i) for i in range(1, pages + 1)]
 
