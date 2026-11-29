@@ -13,12 +13,12 @@ from playwright.async_api import async_playwright
 # =========================
 # CONFIG
 # =========================
-OUTPUT_FILE = "patent_litigation_enriched_NM.csv"
+OUTPUT_FILE = "patent_litigation_enriched_NM_5.csv"
 RAW_TEXT_DIR = "raw_opinions"
 DEBUG_FOLDER = "debug_failures"
 
-MAX_CONCURRENT_SCRAPE = 1
-MAX_CONCURRENT_ENRICH = 1
+MAX_CONCURRENT_SCRAPE = 2
+MAX_CONCURRENT_ENRICH = 2
 RETRIES = 3
 
 # Configure search queries cleanly (e.g., separate marking vs general patent baseline)
@@ -28,7 +28,7 @@ SEARCH_QUERY = (
     'NOT ("patent marking" OR "virtual marking" OR "false marking" OR "35 U.S.C. 287" OR "section 287" OR "287(a)" OR "35 U.S.C. 292")'
 ) 
 CASE_NAME_FILTER = ""  # Optional, e.g. "Siemens" or "" for all firms
-NUM_PAGES = 20
+NUM_PAGES = 30
 BASE_URL = "https://www.courtlistener.com"
 
 for folder in (DEBUG_FOLDER, RAW_TEXT_DIR):
@@ -378,8 +378,8 @@ async def scrape_search_page(context, url: str) -> list[dict]:
         results_on_page = []
         try:
             print(f"Scanning: {url}")
-            await page.goto(url, timeout=60000)
-            await asyncio.sleep(random.uniform(4, 7))
+            await page.goto(url, timeout=80000)
+            await asyncio.sleep(random.uniform(6, 8))
             await page.wait_for_selector("article", timeout=30000)
 
             articles = await page.locator("article").all()
